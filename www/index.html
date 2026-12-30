@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
+  <title>القرار الصائب</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --card: rgba(15, 22, 36, 0.78);
+      --card-solid: #101726;
+      --card2: rgba(24, 34, 54, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(16, 185, 129, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --red: #f43f5e;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      color: var(--text);
+      direction: rtl;
+      padding: 16px 14px 104px;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 88% 6%, rgba(229, 193, 133, 0.14), transparent 34%),
+        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.18), transparent 38%),
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.10), transparent 45%),
+        linear-gradient(160deg, #070c18 0%, #050811 52%, #080d1a 100%);
+      background-attachment: fixed;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: rgba(15, 22, 36, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo-box {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(145deg, #171a21, #0b0d11);
+      border: 1px solid rgba(229, 193, 133, 0.42);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.2px; }
+    .sub { color: var(--muted); font-size: 11.5px; margin: 2px 0 0; }
+    .badge {
+      background: linear-gradient(135deg, rgba(16,185,129,.18), rgba(56,189,248,.14));
+      color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 13px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .card-title {
+      font-size: 14px; font-weight: 800; color: #fcd34d;
+      margin-bottom: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 11px 0 5px; color: #e2e8f0; }
+    label:first-child { margin-top: 0; }
+    textarea, select, input[type="text"], input[type="number"], input[type="date"] {
+      width: 100%; background: rgba(7, 11, 20, 0.85); color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 13px;
+      padding: 11px 12px; font-size: 14px; outline: none; transition: .15s;
+    }
+    textarea:focus, select:focus, input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+    .input-row { display: flex; gap: 8px; align-items: stretch; }
+    .mic-btn {
+      min-width: 48px; border-radius: 13px; border: 1px solid rgba(148,163,184,.22);
+      background: rgba(7, 11, 20, 0.85); color: var(--cyan); font-size: 18px; cursor: pointer;
+    }
+    .mic-btn.rec { border-color: var(--red); color: var(--red); background: rgba(244,63,94,.14); }
+    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chip {
+      text-align: center; padding: 10px 8px; border-radius: 12px;
+      background: rgba(7, 11, 20, 0.72); border: 1px solid var(--border);
+      color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(56,189,248,.16));
+      border-color: var(--accent); color: #fff;
+      box-shadow: 0 0 14px rgba(16,185,129,.18);
+    }
+    .range-wrap { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
+    .range-val { min-width: 44px; text-align: center; font-weight: 800; color: #34d399; font-size: 13px; }
+    .btn {
+      width: 100%; margin-top: 13px; padding: 13px; border: 0; border-radius: 14px;
+      background: linear-gradient(90deg, #10b981, #06b6d4); color: #031514;
+      font-weight: 900; font-size: 14.5px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+      transition: transform .12s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-gold { background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #1b1100; box-shadow: 0 8px 20px rgba(245,158,11,.22); }
+    .btn-ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+    .btn-inline { width: auto; margin-top: 0; padding: 10px 15px; white-space: nowrap; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .tool-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 12px; cursor: pointer; text-align: right; transition: .15s;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .tool-tile:active { transform: scale(.97); border-color: var(--accent); }
+    .tool-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(145deg, rgba(16,185,129,.16), rgba(56,189,248,.12));
+      border: 1px solid rgba(148,163,184,.16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; margin-bottom: 8px;
+    }
+    .tool-name { font-size: 13px; font-weight: 800; margin-bottom: 3px; color: #f8fafc; }
+    .tool-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .q-box { background: rgba(7, 11, 20, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 13px; margin-top: 8px; }
+    .q-opts { display: flex; gap: 8px; margin-top: 10px; }
+    .q-opts button {
+      flex: 1; padding: 10px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .yes { border-color: var(--accent) !important; color: #6ee7b7 !important; }
+    .no { border-color: var(--red) !important; color: #fda4af !important; }
+    .meter { height: 9px; background: rgba(7,11,20,.9); border-radius: 99px; overflow: hidden; margin: 7px 0; border: 1px solid var(--border); }
+    .meter-fill { height: 100%; border-radius: 99px; transition: width .35s ease; }
+    .verdict { font-size: 18px; font-weight: 900; margin: 6px 0; }
+    .pill { display: inline-block; padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: rgba(56,189,248,.14); color: #bae6fd; border: 1px solid rgba(56,189,248,.32); margin: 4px 0 0 4px; }
+    .timer-big { font-size: 46px; font-weight: 900; text-align: center; color: #34d399; margin: 10px 0; font-variant-numeric: tabular-nums; text-shadow: 0 0 24px rgba(16,185,129,.28); }
+    .list-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(7,11,20,.78); border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-top: 8px;
+    }
+    .list-row.done span.txt { text-decoration: line-through; color: var(--muted); }
+    .icon-btn { background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 5px 9px; font-size: 12px; cursor: pointer; }
+    .vault-item { background: rgba(7,11,20,.78); border: 1px solid var(--border); border-radius: 15px; padding: 12px; margin-top: 10px; }
+    .vault-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; }
+    .vault-actions { display: flex; gap: 5px; margin-top: 9px; }
+    .vault-actions button {
+      flex: 1; padding: 7px 4px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+    .filter-btn {
+      padding: 7px 4px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(7,11,20,.78); color: var(--muted); font-size: 11px; font-weight: 700;
+      text-align: center; cursor: pointer; white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(16,185,129,.24), rgba(56,189,248,.16));
+      border-color: var(--accent); color: #fff;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: rgba(7,11,20,.78); border: 1px solid var(--border); border-radius: 15px; padding: 13px 10px; text-align: center; }
+    .stat .num { font-size: 23px; font-weight: 900; color: #34d399; }
+    .stat .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .bar-row { margin: 8px 0; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .toast {
+      position: fixed; bottom: 88px; left: 16px; right: 16px;
+      background: rgba(16, 24, 40, 0.96); color: #fff;
+      border: 1px solid var(--accent); padding: 10px 12px; border-radius: 13px;
+      font-size: 12.5px; z-index: 99; display: none; text-align: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,.55);
+    }
+    .hidden { display: none !important; }
+    nav {
+      position: fixed; bottom: 10px; left: 12px; right: 12px;
+      background: rgba(12, 18, 32, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex; padding: 6px; gap: 4px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    nav button {
+      flex: 1; background: transparent; border: 0; color: var(--muted);
+      padding: 8px 2px; border-radius: 14px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    nav button span { display: block; font-size: 17px; margin-bottom: 2px; }
+    nav button.active {
+      background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(56,189,248,.16));
+      color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,.28);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" onclick="this.style.display='none'"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M6 8H19L8 21V26L22 9.5" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M13 24L25 10V24" stroke="#e5c185" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </div>
+      <div>
+        <h1>القرار الصائب</h1>
+        <p class="sub">مقياسك الذكي لحياة يومية وقرارات أوضح</p>
+      </div>
+    </div>
+    <span class="badge">PRO</span>
+  </header>
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="card">
+      <div class="card-title"><span>✨ اختبار القرار الصح</span><span style="font-size:11px;color:var(--muted)">مع كاشف الانحياز</span></div>
+      <label>شو القرار اللي شاغل بالك؟</label>
+      <div class="input-row">
+        <textarea id="decisionInput" rows="3" placeholder="مثال: بدي آخذ قرض عشان أشتري سيارة جديدة اليوم فوراً..."></textarea>
+        <button id="micBtn" class="mic-btn" onclick="startVoice()" title="إملاء صوتي">🎤</button>
+      </div>
+
+      <label>نوع القرار</label>
+      <div class="chips">
+        <div class="chip active" onclick="pickCat('work', this)">شغل ومشروع</div>
+        <div class="chip" onclick="pickCat('money', this)">مال وشراء</div>
+        <div class="chip" onclick="pickCat('rel', this)">علاقات</div>
+        <div class="chip" onclick="pickCat('life', this)">قرار شخصي</div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label>أسلوب المواجهة</label>
+          <select id="modeSelect">
+            <option value="calm">هادئ</option>
+            <option value="real" selected>واقعي</option>
+            <option value="brutal">صريح بدون مجاملة</option>
+          </select>
+        </div>
+        <div>
+          <label>تأجيل المراجعة</label>
+          <select id="delaySelect">
+            <option value="0">قرار فوري</option>
+            <option value="2">بعد 48 ساعة</option>
+            <option value="7">بعد أسبوع</option>
+          </select>
+        </div>
+      </div>
+
+      <label>درجة ثقتك بالقرار حالياً</label>
+      <div class="range-wrap">
+        <input id="confidence" type="range" min="10" max="100" value="65" />
+        <span id="confVal" class="range-val">65%</span>
+      </div>
+
+      <button class="btn" onclick="startTrial()">ابدأ فحص القرار الآن</button>
+    </div>
+
+    <div id="trialBox" class="card hidden"></div>
+
+    <div class="card">
+      <div class="card-title"><span>⚡ ملخص يومك السريع</span><span style="font-size:11px;color:var(--muted)" id="todayDateLbl"></span></div>
+      <div class="grid3">
+        <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('todo')"><div class="num" style="font-size:20px" id="qTodo">0</div><div class="lbl">مهام باقية</div></div>
+        <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('water')"><div class="num" style="font-size:20px;color:var(--cyan)" id="qWater">0/8</div><div class="lbl">أكواب الماء</div></div>
+        <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('shop')"><div class="num" style="font-size:20px;color:var(--gold)" id="qShop">0</div><div class="lbl">مشتريات</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS HUB -->
+  <section id="view-tools" class="view hidden">
+    <div id="toolsHub">
+      <input id="toolSearch" type="text" placeholder="ابحث عن أي أداة (ميزانية، مهام، قسط، ماء...)" oninput="renderToolGrid()" />
+      <div class="filter-grid">
+        <button class="filter-btn active" onclick="filterTools('all', this)">الكل (15)</button>
+        <button class="filter-btn" onclick="filterTools('mind', this)">قرارات</button>
+        <button class="filter-btn" onclick="filterTools('money', this)">مال</button>
+        <button class="filter-btn" onclick="filterTools('daily', this)">يومي</button>
+      </div>
+      <div id="toolsGrid" class="grid2"></div>
+    </div>
+
+    <!-- 1. Todo -->
+    <div id="tool-todo" class="card hidden">
+      <div class="card-title"><span>✅ مهام اليوم</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="input-row">
+        <input id="todoInp" type="text" placeholder="أضف مهمة جديدة..." />
+        <button class="btn btn-inline" onclick="addTodo()">إضافة</button>
+      </div>
+      <div id="todoList"></div>
+    </div>
+
+    <!-- 2. Shop -->
+    <div id="tool-shop" class="card hidden">
+      <div class="card-title"><span>🛒 قائمة المشتريات</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="grid2">
+        <input id="shopName" type="text" placeholder="الغرض (خبز، حليب...)" />
+        <input id="shopPrice" type="number" placeholder="السعر التقريبي" />
+      </div>
+      <button class="btn btn-gold" onclick="addShop()">أضف للقائمة</button>
+      <div id="shopTotal" class="sub" style="margin-top:8px;font-weight:700;color:#fcd34d"></div>
+      <div id="shopList"></div>
+    </div>
+
+    <!-- 3. Notes -->
+    <div id="tool-notes" class="card hidden">
+      <div class="card-title"><span>📝 مفكرة سريعة</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <textarea id="noteInp" rows="3" placeholder="اكتب فكرة، رقم، تذكير..."></textarea>
+      <button class="btn" onclick="addNote()">حفظ الملاحظة</button>
+      <div id="notesList"></div>
+    </div>
+
+    <!-- 4. Budget -->
+    <div id="tool-budget" class="card hidden">
+      <div class="card-title"><span>💰 الميزانية والادخار</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="grid2">
+        <div><label>دخلك الشهري</label><input id="budInc" type="number" placeholder="مثال: 700"></div>
+        <div><label>الالتزامات الثابتة</label><input id="budFix" type="number" placeholder="إيجار، فواتير..."></div>
+      </div>
+      <label>نسبة الادخار (%)</label>
+      <div class="range-wrap"><input id="budSave" type="range" min="0" max="60" value="20" oninput="updLbl(this,'budSaveV')"><span id="budSaveV" class="range-val">20</span></div>
+      <button class="btn" onclick="runBudget()">احسب مصروفك المسموح</button>
+      <div id="budgetRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 5. Split -->
+    <div id="tool-split" class="card hidden">
+      <div class="card-title"><span>🧾 تقسيم الفاتورة</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="grid2">
+        <div><label>مجموع الفاتورة</label><input id="spTotal" type="number" placeholder="مثال: 48"></div>
+        <div><label>عدد الأشخاص</label><input id="spPeople" type="number" value="2" min="1"></div>
+      </div>
+      <label>الضريبة / الإكرامية (%)</label>
+      <input id="spTip" type="number" value="0" min="0" />
+      <button class="btn" onclick="runSplit()">احسب حصة كل واحد</button>
+      <div id="splitRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 6. Water -->
+    <div id="tool-water" class="card hidden">
+      <div class="card-title"><span>💧 متابع شرب الماء</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div style="text-align:center;font-size:38px;font-weight:900;color:var(--cyan)" id="waterNum">0 / 8</div>
+      <p class="sub" style="text-align:center">أكواب ماء اليوم (الهدف 8 أكواب)</p>
+      <div class="meter"><div id="waterBar" class="meter-fill" style="width:0%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div>
+      <div class="grid2">
+        <button class="btn" onclick="chgWater(1)">+ كوب ماء</button>
+        <button class="btn btn-ghost" onclick="chgWater(-1)">- تراجع</button>
+      </div>
+      <button class="btn btn-ghost" onclick="resetWater()">تصفير عدّاد اليوم</button>
+    </div>
+
+    <!-- 7. Age -->
+    <div id="tool-age" class="card hidden">
+      <div class="card-title"><span>🎂 حاسبة العمر والأيام</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>تاريخ الميلاد (أو أي تاريخ)</label>
+      <input id="ageDate" type="date" />
+      <button class="btn" onclick="runAge()">احسب بدقة</button>
+      <div id="ageRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 8. EV -->
+    <div id="tool-ev" class="card hidden">
+      <div class="card-title"><span>🎯 القيمة المتوقعة (EV)</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="grid2">
+        <div><label>الربح المحتمل</label><input id="evGain" type="number" placeholder="مثال: 2000"></div>
+        <div><label>نسبة النجاح (%)</label><input id="evProb" type="number" placeholder="مثال: 40" min="1" max="99"></div>
+      </div>
+      <label>الخسارة المحتملة لو فشل</label>
+      <input id="evLoss" type="number" placeholder="مثال: 1000">
+      <button class="btn" onclick="runEV()">احسب الدقة الرياضية</button>
+      <div id="evRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 9. Loan -->
+    <div id="tool-loan" class="card hidden">
+      <div class="card-title"><span>🏦 كاشف القسط الفخ</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>السعر الكاش الأصلي</label>
+      <input id="loanCash" type="number" placeholder="مثال: 1000">
+      <div class="grid2">
+        <div><label>القسط الشهري</label><input id="loanPay" type="number" placeholder="مثال: 65"></div>
+        <div><label>عدد الأشهر</label><input id="loanMonths" type="number" placeholder="مثال: 24"></div>
+      </div>
+      <button class="btn btn-gold" onclick="runLoan()">اكشف الزيادة المخفية</button>
+      <div id="loanRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 10. 10-10-10 -->
+    <div id="tool-ten" class="card hidden">
+      <div class="card-title"><span>📉 اختبار 10-10-10</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>إحساسك بعد <strong>10 دقائق</strong></label>
+      <div class="range-wrap"><input id="t10m" type="range" min="1" max="10" value="8" oninput="updLbl(this,'t10mV')"><span id="t10mV" class="range-val">8</span></div>
+      <label>بعد <strong>10 شهور</strong></label>
+      <div class="range-wrap"><input id="t10mo" type="range" min="1" max="10" value="5" oninput="updLbl(this,'t10moV')"><span id="t10moV" class="range-val">5</span></div>
+      <label>بعد <strong>10 سنوات</strong></label>
+      <div class="range-wrap"><input id="t10y" type="range" min="1" max="10" value="4" oninput="updLbl(this,'t10yV')"><span id="t10yV" class="range-val">4</span></div>
+      <button class="btn" onclick="runTen()">حلّل البُعد الزمني</button>
+      <div id="tenRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 11. Excuse -->
+    <div id="tool-excuse" class="card hidden">
+      <div class="card-title"><span>🚨 فاضح الأعذار</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>اكتب التبرير اللي عم تقنع حالك فيه</label>
+      <textarea id="excuseInput" rows="2" placeholder="مثال: الفرصة ما بتتكرر ولازم أقرر هلأ..."></textarea>
+      <button class="btn" onclick="runExcuse()">افضح العذر</button>
+      <div id="excuseRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 12. Compare -->
+    <div id="tool-compare" class="card hidden">
+      <div class="card-title"><span>🔀 مُقارن المسارات</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>الخيار الأول (أ)</label>
+      <input id="optA" type="text" placeholder="مثال: أظل بشغلي الحالي" />
+      <div class="range-wrap"><span style="font-size:12px;width:62px">المكسب</span><input id="aGain" type="range" min="1" max="10" value="6" oninput="updLbl(this,'aGainV')"><span id="aGainV" class="range-val">6</span></div>
+      <div class="range-wrap"><span style="font-size:12px;width:62px">الأمان</span><input id="aSafe" type="range" min="1" max="10" value="8" oninput="updLbl(this,'aSafeV')"><span id="aSafeV" class="range-val">8</span></div>
+      <div class="range-wrap"><span style="font-size:12px;width:62px">راحة البال</span><input id="aPeace" type="range" min="1" max="10" value="6" oninput="updLbl(this,'aPeaceV')"><span id="aPeaceV" class="range-val">6</span></div>
+      <label>الخيار الثاني (ب)</label>
+      <input id="optB" type="text" placeholder="مثال: أبدأ مشروعي لحالي" />
+      <div class="range-wrap"><span style="font-size:12px;width:62px">المكسب</span><input id="bGain" type="range" min="1" max="10" value="9" oninput="updLbl(this,'bGainV')"><span id="bGainV" class="range-val">9</span></div>
+      <div class="range-wrap"><span style="font-size:12px;width:62px">الأمان</span><input id="bSafe" type="range" min="1" max="10" value="3" oninput="updLbl(this,'bSafeV')"><span id="bSafeV" class="range-val">3</span></div>
+      <div class="range-wrap"><span style="font-size:12px;width:62px">راحة البال</span><input id="bPeace" type="range" min="1" max="10" value="5" oninput="updLbl(this,'bPeaceV')"><span id="bPeaceV" class="range-val">5</span></div>
+      <button class="btn" onclick="runCompare()">احسب الفائز</button>
+      <div id="compareRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 13. Hours -->
+    <div id="tool-hours" class="card hidden">
+      <div class="card-title"><span>🧮 ساعات تعبك</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>سعر الشيء اللي بدك تشتريه</label>
+      <input id="itemPrice" type="number" placeholder="مثال: 350" />
+      <label>دخلك الشهري</label>
+      <input id="monthlyIncome" type="number" placeholder="مثال: 600" />
+      <label>ساعات شغلك باليوم</label>
+      <input id="dailyHours" type="number" value="8" />
+      <button class="btn btn-gold" onclick="runHours()">احسب التكلفة الحقيقية</button>
+      <div id="hoursRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 14. Scenario -->
+    <div id="tool-scenario" class="card hidden">
+      <div class="card-title"><span>🎭 الأسوأ والأفضل</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>القرار</label>
+      <input id="scTitle" type="text" placeholder="مثال: أدخل شراكة مع صديق" />
+      <label>شو أسوأ شي ممكن يصير؟</label>
+      <textarea id="scWorst" rows="2" placeholder="اخسر المبلغ..."></textarea>
+      <label>شو أفضل شي ممكن يصير؟</label>
+      <textarea id="scBest" rows="2" placeholder="ينجح المشروع..."></textarea>
+      <label>قديه سهل ترجع لو صار الأسوأ؟ (1 صعب، 10 سهل)</label>
+      <div class="range-wrap"><input id="scRec" type="range" min="1" max="10" value="5" oninput="updLbl(this,'scRecV')" /><span id="scRecV" class="range-val">5</span></div>
+      <button class="btn" onclick="runScenario()">قيّم وحفظ في الخزنة</button>
+      <div id="scRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 15. Timer -->
+    <div id="tool-cool" class="card hidden">
+      <div class="card-title"><span>⏱️ مؤقّت الهدوء والتركيز</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="grid3">
+        <button class="filter-btn active" onclick="setTimerMode(60,'calm',this)">60 ث هدوء</button>
+        <button class="filter-btn" onclick="setTimerMode(1500,'focus',this)">25 د تركيز</button>
+        <button class="filter-btn" onclick="setTimerMode(300,'rest',this)">5 د استراحة</button>
+      </div>
+      <div id="timerDisplay" class="timer-big">01:00</div>
+      <p id="breathCue" style="text-align:center;color:#fcd34d;font-weight:700;min-height:22px"></p>
+      <div class="grid2">
+        <button class="btn" onclick="startCoolTimer()">ابدأ</button>
+        <button class="btn btn-ghost" onclick="resetCoolTimer()">إعادة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VAULT -->
+  <section id="view-vault" class="view hidden">
+    <div class="card">
+      <div class="card-title">
+        <span>🌱 خزنة القرارات</span>
+        <div style="display:flex;gap:5px">
+          <button class="filter-btn" style="padding:5px 10px" onclick="exportBackup()">تصدير</button>
+          <button class="filter-btn" style="padding:5px 10px" onclick="document.getElementById('importFile').click()">استيراد</button>
+          <input id="importFile" type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </div>
+      </div>
+      <input id="vaultSearch" type="text" placeholder="ابحث داخل قراراتك..." oninput="renderVault()" />
+      <div class="filter-grid">
+        <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+        <button class="filter-btn" onclick="setFilter('pending', this)">مراجعة</button>
+        <button class="filter-btn" onclick="setFilter('win', this)">نجح ✅</button>
+        <button class="filter-btn" onclick="setFilter('loss', this)">ثغرة ❌</button>
+      </div>
+      <div id="vaultList"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="view-stats" class="view hidden">
+    <div class="card">
+      <div class="card-title"><span>🧠 ملخص قراراتك</span></div>
+      <div id="statsBox"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>📊 توزيع قراراتك حسب المجال</span></div>
+      <div id="chartBox"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>🏆 مؤشر النضج القراري</span></div>
+      <div id="maturityBox"></div>
+    </div>
+  </section>
+
+  <nav>
+    <button class="active" onclick="switchTab('home', this)"><span>⚖️</span>القرار</button>
+    <button onclick="switchTab('tools', this)"><span>🧰</span>الأدوات</button>
+    <button onclick="switchTab('vault', this)"><span>🌱</span>الخزنة</button>
+    <button onclick="switchTab('stats', this)"><span>📊</span>مرآتك</button>
+  </nav>
+
+  <script>
+    const K_DEC = "mihak_decisions_v5", K_TODO = "mihak_todo", K_SHOP = "mihak_shop", K_NOTE = "mihak_notes", K_WATER = "mihak_water";
+    let selectedCat = "work", currentSession = null, vaultFilter = "all", toolCatFilter = "all";
+    let timerInterval = null, timerBase = 60, timerLeft = 60, timerMode = "calm";
+
+    const toolsCatalog = [
+      { id: "todo", cat: "daily", icon: "✅", name: "مهام اليوم", desc: "أضف مهامك وأنجزها خطوة بخطوة" },
+      { id: "shop", cat: "money", icon: "🛒", name: "قائمة المشتريات", desc: "مقاضي البيت مع حساب المجموع" },
+      { id: "notes", cat: "daily", icon: "📝", name: "مفكرة سريعة", desc: "احفظ أفكارك وملاحظاتك فوراً" },
+      { id: "budget", cat: "money", icon: "💰", name: "الميزانية والادخار", desc: "المسموح صرفه يومياً وشهرياً" },
+      { id: "split", cat: "money", icon: "🧾", name: "تقسيم الفاتورة", desc: "حصة كل شخص مع الضريبة" },
+      { id: "water", cat: "daily", icon: "💧", name: "متابع الماء", desc: "هدف 8 أكواب يومياً لصحتك" },
+      { id: "cool", cat: "daily", icon: "⏱️", name: "الهدوء والتركيز", desc: "60 ث هدوء / 25 د تركيز" },
+      { id: "age", cat: "daily", icon: "🎂", name: "العمر والأيام", desc: "احسب عمرك أو الفرق بين تاريخين" },
+      { id: "ev", cat: "mind", icon: "🎯", name: "القيمة المتوقعة", desc: "الربح مقابل احتمال الخسارة" },
+      { id: "loan", cat: "money", icon: "🏦", name: "كاشف القسط الفخ", desc: "الزيادة المخفية بأي تقسيط" },
+      { id: "hours", cat: "money", icon: "🧮", name: "ساعات تعبك", desc: "كم ساعة شغل مقابل أي شراء" },
+      { id: "ten", cat: "mind", icon: "📉", name: "اختبار 10-10-10", desc: "10 د / 10 شهور / 10 سنين" },
+      { id: "excuse", cat: "mind", icon: "🚨", name: "فاضح الأعذار", desc: "الرد الصريح على تبريرك" },
+      { id: "compare", cat: "mind", icon: "🔀", name: "مُقارن المسارات", desc: "خيار (أ) ضد خيار (ب)" },
+      { id: "scenario", cat: "mind", icon: "🎭", name: "الأسوأ والأفضل", desc: "قابلية التعافي قبل المخاطرة" }
+    ];
+
+    const catLabels = { money: "مال وشراء", work: "شغل ومشروع", rel: "علاقات", life: "قرار شخصي", scenario: "سيناريو معاكس" };
+    const modeLabels = { calm: "هادئ", real: "واقعي", brutal: "صريح بدون مجاملة" };
+    const questionsByCat = {
+      money: ["لو خسرت كامل المبلغ اليوم، هل رح يتأثر مصروفك الأساسي؟", "هل رح تحس بنفس الحماس لو اضطريت تدفع ضعف المبلغ؟", "هل بحثت عن بديل أرخص أو أبسط قبل هالقرار؟"],
+      work: ["هل عندك خطة بديلة جاهزة لو المشروع ما مشي أول 3 شهور؟", "هل قرارك مبني على تجربة أو رقم حقيقي مش بس إحساس؟", "هل مستعد تتحمّل ضغط يومي لمدة سنة كاملة على هالخيار؟"],
+      rel: ["هل حكيت بالموضوع بصراحة واضحة قبل ما تاخد قرارك النهائي؟", "لو كنت هادئ تماماً اليوم (مش متضايق)، كنت رح تاخد نفس القرار؟", "هل هالقرار بحترم راحتك على المدى الطويل مش بس اليوم؟"],
+      life: ["هل القرار نابع من رغبتك إنت مش من ضغط أو مقارنة بالناس؟", "بعد سنة من اليوم، هل غالباً رح تشكر حالك على هالخطوة؟", "هل أخذت وقت كافي للتفكير بعيد عن التوتر؟"]
+    };
+
+    const gJ = (k, d=[]) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch { return d; } };
+    const sJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+    const updLbl = (el, id) => document.getElementById(id).textContent = el.value;
+    const showToast = msg => { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2600); };
+    const loadVault = () => { try { return JSON.parse(localStorage.getItem(K_DEC) || localStorage.getItem("mihak_decisions_v4") || localStorage.getItem("mihak_decisions_v3") || "[]"); } catch { return []; } };
+    const saveVault = items => sJ(K_DEC, items);
+
+    function updateQuickStrip() {
+      document.getElementById("todayDateLbl").textContent = new Date().toLocaleDateString("ar-JO");
+      document.getElementById("qTodo").textContent = gJ(K_TODO).filter(x => !x.done).length;
+      const w = gJ(K_WATER, { n: 0 });
+      document.getElementById("qWater").textContent = (w.n || 0) + "/8";
+      document.getElementById("qShop").textContent = gJ(K_SHOP).filter(x => !x.done).length;
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+      document.getElementById("view-" + tab).classList.remove("hidden");
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (tab === "home") updateQuickStrip();
+      if (tab === "tools") { closeTool(); renderToolGrid(); }
+      if (tab === "vault") renderVault();
+      if (tab === "stats") renderStats();
+    }
+
+    function jumpTool(id) { switchTab("tools", document.querySelectorAll("nav button")[1]); openTool(id); }
+
+    function filterTools(cat, btn) {
+      toolCatFilter = cat;
+      document.querySelectorAll("#toolsHub .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderToolGrid();
+    }
+
+    function renderToolGrid() {
+      const q = (document.getElementById("toolSearch").value || "").trim();
+      let list = toolsCatalog;
+      if (toolCatFilter !== "all") list = list.filter(t => t.cat === toolCatFilter);
+      if (q) list = list.filter(t => t.name.includes(q) || t.desc.includes(q));
+      document.getElementById("toolsGrid").innerHTML = list.map(t => `
+        <div class="tool-tile" onclick="openTool('${t.id}')">
+          <div class="tool-icon">${t.icon}</div>
+          <div class="tool-name">${t.name}</div>
+          <div class="tool-desc">${t.desc}</div>
+        </div>`).join("");
+    }
+
+    function openTool(id) {
+      document.getElementById("toolsHub").classList.add("hidden");
+      document.querySelectorAll("[id^='tool-']").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tool-" + id).classList.remove("hidden");
+      if (id === "todo") renderTodo();
+      if (id === "shop") renderShop();
+      if (id === "notes") renderNotes();
+      if (id === "water") renderWater();
+    }
+    function closeTool() {
+      document.querySelectorAll("[id^='tool-']").forEach(el => el.classList.add("hidden"));
+      document.getElementById("toolsHub").classList.remove("hidden");
+      updateQuickStrip();
+    }
+
+    // DAILY
+    function addTodo() { const inp = document.getElementById("todoInp"), txt = inp.value.trim(); if (!txt) return showToast("اكتب المهمة أولاً"); const arr = gJ(K_TODO); arr.push({ id: Date.now(), txt, done: false }); sJ(K_TODO, arr); inp.value = ""; renderTodo(); updateQuickStrip(); }
+    function togTodo(id) { sJ(K_TODO, gJ(K_TODO).map(x => x.id === id ? { ...x, done: !x.done } : x)); renderTodo(); updateQuickStrip(); }
+    function delTodo(id) { sJ(K_TODO, gJ(K_TODO).filter(x => x.id !== id)); renderTodo(); updateQuickStrip(); }
+    function renderTodo() { const arr = gJ(K_TODO), el = document.getElementById("todoList"); if (!arr.length) { el.innerHTML = `<p class="sub" style="margin-top:10px">لا توجد مهام حالياً.</p>`; return; } el.innerHTML = arr.slice().reverse().map(x => `<div class="list-row ${x.done?"done":""}"><span class="txt" onclick="togTodo(${x.id})" style="flex:1;cursor:pointer">${x.done?"✅":"⬜"} ${x.txt}</span><button class="icon-btn" onclick="delTodo(${x.id})">حذف</button></div>`).join(""); }
+
+    function addShop() { const n = document.getElementById("shopName").value.trim(), p = Number(document.getElementById("shopPrice").value) || 0; if (!n) return showToast("اكتب اسم الغرض"); const arr = gJ(K_SHOP); arr.push({ id: Date.now(), name: n, price: p, done: false }); sJ(K_SHOP, arr); document.getElementById("shopName").value = ""; document.getElementById("shopPrice").value = ""; renderShop(); updateQuickStrip(); }
+    function togShop(id) { sJ(K_SHOP, gJ(K_SHOP).map(x => x.id === id ? { ...x, done: !x.done } : x)); renderShop(); updateQuickStrip(); }
+    function delShop(id) { sJ(K_SHOP, gJ(K_SHOP).filter(x => x.id !== id)); renderShop(); updateQuickStrip(); }
+    function renderShop() { const arr = gJ(K_SHOP), total = arr.reduce((a, b) => a + (b.done ? 0 : b.price), 0); document.getElementById("shopTotal").textContent = arr.length ? `المجموع المتبقي: ${total.toFixed(2)}` : ""; const el = document.getElementById("shopList"); if (!arr.length) { el.innerHTML = `<p class="sub" style="margin-top:8px">القائمة فاضية.</p>`; return; } el.innerHTML = arr.slice().reverse().map(x => `<div class="list-row ${x.done?"done":""}"><span class="txt" onclick="togShop(${x.id})" style="flex:1;cursor:pointer">${x.done?"✅":"🛒"} ${x.name} ${x.price?`(${x.price})`:""}</span><button class="icon-btn" onclick="delShop(${x.id})">حذف</button></div>`).join(""); }
+
+    function addNote() { const inp = document.getElementById("noteInp"), txt = inp.value.trim(); if (!txt) return showToast("اكتب ملاحظتك أولاً"); const arr = gJ(K_NOTE); arr.push({ id: Date.now(), txt, date: new Date().toLocaleDateString("ar-JO") }); sJ(K_NOTE, arr); inp.value = ""; renderNotes(); showToast("انحفظت الملاحظة"); }
+    function delNote(id) { sJ(K_NOTE, gJ(K_NOTE).filter(x => x.id !== id)); renderNotes(); }
+    function copyTxt(t) { navigator.clipboard?.writeText(t); showToast("تم النسخ"); }
+    function renderNotes() { const arr = gJ(K_NOTE), el = document.getElementById("notesList"); if (!arr.length) { el.innerHTML = `<p class="sub" style="margin-top:10px">المفكرة فاضية.</p>`; return; } el.innerHTML = arr.slice().reverse().map(x => `<div class="vault-item"><div class="vault-top"><span style="color:#fcd34d">${x.date}</span></div><div style="font-size:14px;line-height:1.5;white-space:pre-wrap">${x.txt}</div><div class="vault-actions"><button onclick="copyTxt('${String(x.txt).replace(/'/g,"").replace(/\n/g," ")}')">نسخ</button><button onclick="delNote(${x.id})">حذف</button></div></div>`).join(""); }
+
+    function runBudget() { const inc = +document.getElementById("budInc").value, fix = +document.getElementById("budFix").value || 0, pct = +document.getElementById("budSave").value / 100; if (!inc) return showToast("أدخل دخلك الشهري"); const saved = inc * pct, left = inc - fix - saved, daily = left / 30; const col = left > 0 ? "#34d399" : "var(--red)"; document.getElementById("budgetRes").innerHTML = `<div class="q-box" style="text-align:center"><div class="sub">الادخار الشهري: <b style="color:#fcd34d">${saved.toFixed(0)}</b></div><div style="font-size:26px;font-weight:900;color:${col};margin:6px 0">${daily.toFixed(1)} / يوم</div><div class="sub">شهرياً: <b>${left.toFixed(0)}</b> • أسبوعياً: <b>${(daily*7).toFixed(0)}</b></div></div>`; }
+    function runSplit() { const tot = +document.getElementById("spTotal").value, ppl = +document.getElementById("spPeople").value || 1, tip = +document.getElementById("spTip").value || 0; if (!tot) return showToast("أدخل مجموع الفاتورة"); const grand = tot * (1 + tip / 100); document.getElementById("splitRes").innerHTML = `<div class="q-box" style="text-align:center"><div style="font-size:28px;font-weight:900;color:var(--cyan)">${(grand/ppl).toFixed(2)}</div><div class="sub">حصة كل شخص من أصل ${grand.toFixed(2)}</div></div>`; }
+    function chgWater(d) { const w = gJ(K_WATER, { n: 0 }); w.n = Math.max(0, Math.min(20, (w.n || 0) + d)); sJ(K_WATER, w); renderWater(); updateQuickStrip(); }
+    function resetWater() { sJ(K_WATER, { n: 0 }); renderWater(); updateQuickStrip(); }
+    function renderWater() { const n = gJ(K_WATER, { n: 0 }).n || 0; document.getElementById("waterNum").textContent = `${n} / 8`; document.getElementById("waterBar").style.width = `${Math.min(100,(n/8)*100)}%`; }
+    function runAge() { const v = document.getElementById("ageDate").value; if (!v) return showToast("اختر التاريخ أولاً"); const d = new Date(v), now = new Date(), days = Math.floor((now - d) / 86400000); let yrs = now.getFullYear() - d.getFullYear(), mos = now.getMonth() - d.getMonth(); if (mos < 0) { yrs--; mos += 12; } document.getElementById("ageRes").innerHTML = `<div class="q-box" style="text-align:center"><div style="font-size:24px;font-weight:900;color:#34d399">${yrs} سنة و ${mos} شهر</div><div class="sub">إجمالي الأيام: ${Math.abs(days).toLocaleString("en-US")} يوم</div></div>`; }
+
+    // DECISION
+    function pickCat(cat, el) { selectedCat = cat; document.querySelectorAll(".chip").forEach(c => c.classList.remove("active")); el.classList.add("active"); }
+    document.getElementById("confidence").addEventListener("input", e => document.getElementById("confVal").textContent = e.target.value + "%");
+    function detectBiases(text) {
+      const f = [];
+      if (/(فوراً|بسرعة|هسا|هلأ|مستعجل|اليوم)/.test(text)) f.push("⚡ انحياز الاستعجال");
+      if (/(قرض|دين|تقسيط|كل مصاري|تحويشة|مدخرات)/.test(text)) f.push("💸 ضغط مالي عالي");
+      if (/(الناس|الكل|أصحابي|زملائي|عشانهم|غار)/.test(text)) f.push("👥 ضغط اجتماعي");
+      if (/(أترك|أستقيل|أنهي|أقطع|أبيع)/.test(text)) f.push("🔥 صعب التراجع عنه");
+      if (!f.length) f.push("🧭 لا توجد مؤشرات اندفاع واضحة");
+      return f;
+    }
+    function startVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast("المايك غير متاح هنا — افتح الملف في Chrome للإملاء الصوتي");
+      try {
+        const rec = new SR(); rec.lang = "ar-JO";
+        const btn = document.getElementById("micBtn"); btn.classList.add("rec");
+        rec.onresult = e => { const inp = document.getElementById("decisionInput"); inp.value += (inp.value ? " " : "") + e.results[0][0].transcript; };
+        rec.onend = () => btn.classList.remove("rec");
+        rec.onerror = () => { btn.classList.remove("rec"); showToast("افتح الملف في Chrome واسمح بالمايك"); };
+        rec.start();
+      } catch { showToast("افتح الملف في Chrome لاستخدام الصوت"); }
+    }
+    function startTrial() {
+      const text = document.getElementById("decisionInput").value.trim(), mode = document.getElementById("modeSelect").value, delayDays = +document.getElementById("delaySelect").value, conf = +document.getElementById("confidence").value;
+      if (text.length < 5) return showToast("اكتب قرارك بوضوح (5 أحرف على الأقل)");
+      currentSession = { text, cat: selectedCat, mode, delayDays, conf, qs: questionsByCat[selectedCat], answers: [], step: 0, biases: detectBiases(text) };
+      renderTrialStep();
+    }
+    function renderTrialStep() {
+      const box = document.getElementById("trialBox"); box.classList.remove("hidden");
+      if (currentSession.step < currentSession.qs.length) {
+        const i = currentSession.step;
+        box.innerHTML = `<div class="card-title"><span>مواجهة ${i+1} من 3 • ${modeLabels[currentSession.mode]}</span></div><div>${currentSession.biases.map(f=>`<span class="pill">${f}</span>`).join("")}</div><div class="q-box"><div style="font-size:15px;line-height:1.6">${currentSession.qs[i]}</div><div class="q-opts"><button class="yes" onclick="answerStep(true)">نعم، بصراحة</button><button class="no" onclick="answerStep(false)">لا / مو متأكد</button></div></div>`;
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" }); return;
+      }
+      let risk = 50;
+      if (currentSession.cat === "money") {
+        if (currentSession.answers[0]) risk += 28; if (!currentSession.answers[1]) risk += 15; if (!currentSession.answers[2]) risk += 18;
+        if (!currentSession.answers[0] && currentSession.answers[1] && currentSession.answers[2]) risk = 22;
+      } else { const y = currentSession.answers.filter(Boolean).length; risk = y===3?20:y===2?42:y===1?68:88; }
+      if (currentSession.conf >= 85 && risk >= 55) risk = Math.min(96, risk + 10);
+      if (currentSession.biases.some(b => b.includes("الاستعجال") || b.includes("ضغط مالي"))) risk = Math.min(98, risk + 8);
+      let verdict, color, advice;
+      if (risk <= 35) { verdict = "✅ هذا هو القرار الصائب — تقدر تقدِم"; color = "#34d399"; advice = "المؤشرات مطمئنة. ابدأ بخطوة أولى صغيرة وقابلة للقياس."; }
+      else if (risk <= 65) { verdict = "⏳ أجّله 48 ساعة وراجع ثغرة وحدة"; color = "#fcd34d"; advice = "فيه نقاط لسا مش محسومة. استنى يومين واجمع معلومة وحدة إضافية."; }
+      else { verdict = "🛑 توقف! نسبة المخاطرة عالية"; color = "#fb7185"; advice = "المعطيات الحالية مش بصالحك. الأفضل تعدّل الخطة قبل ما تتحمل خسارة."; }
+      const reviewDate = currentSession.delayDays ? new Date(Date.now() + currentSession.delayDays * 86400000).toLocaleDateString("ar-JO") : null;
+      const items = loadVault(); items.push({ id: Date.now(), text: currentSession.text, cat: currentSession.cat, conf: currentSession.conf, risk, verdict, outcome: "pending", reviewDate, date: new Date().toLocaleDateString("ar-JO") }); saveVault(items);
+      box.innerHTML = `<div class="card-title"><span>الحُكم النهائي — ${catLabels[currentSession.cat]}</span></div><div class="verdict" style="color:${color}">${verdict}</div><div class="sub">المخاطرة: <b style="color:${color}">${risk}%</b> | ثقتك: ${currentSession.conf}%</div><div class="meter"><div class="meter-fill" style="width:${risk}%;background:${color}"></div></div><p style="font-size:14px;line-height:1.7;margin:8px 0 0">${advice}</p>${reviewDate?`<p class="sub" style="color:#fcd34d;margin-top:8px">📅 موعد المراجعة: ${reviewDate}</p>`:""}<button class="btn btn-ghost" onclick="resetHome()">اختبار قرار جديد</button>`;
+      showToast("انحفظ القرار في الخزنة");
+    }
+    const answerStep = v => { currentSession.answers.push(v); currentSession.step++; renderTrialStep(); };
+    const resetHome = () => { document.getElementById("decisionInput").value = ""; document.getElementById("trialBox").classList.add("hidden"); currentSession = null; };
+
+    function runEV() { const g = +document.getElementById("evGain").value, p = +document.getElementById("evProb").value / 100, l = +document.getElementById("evLoss").value; if (!g || !l || p <= 0 || p >= 1) return showToast("أدخل الربح والخسارة ونسبة بين 1 و 99"); const ev = g * p - l * (1 - p), good = ev > 0; document.getElementById("evRes").innerHTML = `<div class="q-box" style="text-align:center"><div style="font-size:26px;font-weight:900;color:${good?"#34d399":"#fb7185"}">${good?"+":""}${ev.toFixed(1)}</div><div style="font-weight:700;color:${good?"#34d399":"#fb7185"}">${good?"✅ صفقة رابحة حسابياً":"🛑 فخ خاسر حسابياً"}</div></div>`; }
+    function runLoan() { const c = +document.getElementById("loanCash").value, p = +document.getElementById("loanPay").value, m = +document.getElementById("loanMonths").value; if (!c || !p || !m) return showToast("أكمل كل خانات التقسيط"); const tot = p * m, ex = tot - c, pct = Math.round((ex / c) * 100), col = pct <= 10 ? "#34d399" : pct <= 25 ? "#fcd34d" : "#fb7185"; document.getElementById("loanRes").innerHTML = `<div class="q-box" style="text-align:center"><div class="sub">المجموع: ${tot.toFixed(0)}</div><div style="font-size:24px;font-weight:900;color:${col};margin:6px 0">الزيادة: ${ex.toFixed(0)} (+${pct}%)</div></div>`; }
+    function runTen() { const m = +document.getElementById("t10m").value, y = +document.getElementById("t10y").value, emo = m - y, col = emo >= 3 ? "#fb7185" : y >= 7 ? "#34d399" : "#fcd34d", msg = emo >= 3 ? "⚡ قرار عاطفي مؤقت" : y >= 7 ? "✅ قرار حكيم ومستقر" : "⏳ قرار متعادل"; document.getElementById("tenRes").innerHTML = `<div class="q-box" style="font-weight:800;color:${col};text-align:center">${msg} (فجوة الاندفاع: ${Math.max(0,emo)})</div>`; }
+    function runExcuse() { const t = document.getElementById("excuseInput").value.trim(); if (t.length < 4) return showToast("اكتب التبرير الأول"); let reply = "لو صديقك قال لك نفس هالجملة، شو كنت رح تنصحه؟", tag = "تبرير عام"; if (/(ما بتتكرر|آخر فرصة|لازم هلأ)/.test(t)) { tag = "ندرة وهمية"; reply = "الفرص الحقيقية بتعطيك وقت تحسبها!"; } else if (/(أستاهل|أدلع|تعبان|مضايق)/.test(t)) { tag = "مكافأة عاطفية"; reply = "تعبك حقيقي، بس لا تحلّه بمصروف يضغطك بكرا."; } else if (/(بكرا|بعدين|الأسبوع الجاي)/.test(t)) { tag = "تسويف مقنّع"; reply = "حدد ساعة وحدة للخطوة الأولى بدل التأجيل."; } document.getElementById("excuseRes").innerHTML = `<div class="q-box"><span class="pill">🚨 ${tag}</span><p style="font-size:14px;line-height:1.6;margin:8px 0 0">${reply}</p></div>`; }
+    function runCompare() { const aN = document.getElementById("optA").value.trim() || "خيار أ", bN = document.getElementById("optB").value.trim() || "خيار ب", aS = +document.getElementById("aGain").value + +document.getElementById("aSafe").value * 1.2 + +document.getElementById("aPeace").value, bS = +document.getElementById("bGain").value + +document.getElementById("bSafe").value * 1.2 + +document.getElementById("bPeace").value, aP = Math.round((aS / (aS + bS)) * 100), bP = 100 - aP; document.getElementById("compareRes").innerHTML = `<div class="q-box"><div style="font-weight:800;color:#34d399;margin-bottom:8px">🏆 الأرجح: ${aS>=bS?aN:bN}</div><div style="font-size:12px">${aN}: ${aP}%</div><div class="meter"><div class="meter-fill" style="width:${aP}%;background:var(--cyan)"></div></div><div style="font-size:12px">${bN}: ${bP}%</div><div class="meter"><div class="meter-fill" style="width:${bP}%;background:var(--gold)"></div></div></div>`; }
+    function runHours() { const pr = +document.getElementById("itemPrice").value, inc = +document.getElementById("monthlyIncome").value, dh = +document.getElementById("dailyHours").value || 8; if (!pr || !inc) return showToast("أدخل السعر والدخل"); const hrs = (pr / (inc / (dh * 26))).toFixed(1), days = (hrs / dh).toFixed(1), pct = Math.round((pr / inc) * 100), col = pct <= 15 ? "#34d399" : pct <= 40 ? "#fcd34d" : "#fb7185"; document.getElementById("hoursRes").innerHTML = `<div class="q-box" style="text-align:center"><div style="font-size:26px;font-weight:900;color:${col}">${hrs} ساعة شغل</div><div class="sub">${days} يوم عمل (${pct}% من دخلك)</div></div>`; }
+    function runScenario() { const title = document.getElementById("scTitle").value.trim(), worst = document.getElementById("scWorst").value.trim(), best = document.getElementById("scBest").value.trim(), rec = +document.getElementById("scRec").value; if (!title || !worst) return showToast("اكتب القرار وأسوأ احتمال"); const items = loadVault(); items.push({ id: Date.now(), text: `${title} — الأسوأ: ${worst} | الأفضل: ${best||"—"}`, cat: "scenario", conf: rec*10, risk: Math.max(10,100-rec*9), outcome: "pending", date: new Date().toLocaleDateString("ar-JO") }); saveVault(items); document.getElementById("scRes").innerHTML = `<div class="q-box" style="text-align:center;color:#34d399;font-weight:700">انحفظ السيناريو في الخزنة ✅</div>`; }
+
+    // TIMER
+    const fmtT = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    function setTimerMode(sec, mode, btn) { clearInterval(timerInterval); timerBase = sec; timerLeft = sec; timerMode = mode; document.querySelectorAll("#tool-cool .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); document.getElementById("timerDisplay").textContent = fmtT(sec); document.getElementById("breathCue").textContent = mode==="focus"?"ركّز على مهمة وحدة بدون تشتيت":mode==="rest"?"ابتعد عن الشاشة وريح عيونك":""; }
+    function startCoolTimer() { clearInterval(timerInterval); timerInterval = setInterval(() => { timerLeft--; document.getElementById("timerDisplay").textContent = fmtT(timerLeft); if (timerMode === "calm") { const c = (timerBase - timerLeft) % 12; document.getElementById("breathCue").textContent = c<4?"شهيق عميق...":c<8?"احبس النفس بهدوء...":"زفير بطيء..."; } if (timerLeft <= 0) { clearInterval(timerInterval); document.getElementById("breathCue").textContent = "انتهى الوقت! أحسنت 👏"; timerLeft = timerBase; } }, 1000); }
+    function resetCoolTimer() { clearInterval(timerInterval); timerLeft = timerBase; document.getElementById("timerDisplay").textContent = fmtT(timerBase); document.getElementById("breathCue").textContent = ""; }
+
+    // VAULT & STATS
+    function setFilter(f, btn) { vaultFilter = f; document.querySelectorAll("#view-vault .filter-grid .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderVault(); }
+    const markOutcome = (id, o) => { saveVault(loadVault().map(i => i.id === id ? { ...i, outcome: o } : i)); renderVault(); showToast("تم التحديث"); };
+    const deleteItem = id => { saveVault(loadVault().filter(i => i.id !== id)); renderVault(); showToast("تم الحذف"); };
+    function renderVault() { const list = document.getElementById("vaultList"), q = (document.getElementById("vaultSearch").value || "").trim(); let items = loadVault().slice().reverse(); if (vaultFilter !== "all") items = items.filter(i => i.outcome === vaultFilter); if (q) items = items.filter(i => i.text.includes(q)); if (!items.length) { list.innerHTML = `<p class="sub" style="margin-top:10px">ما في قرارات مطابقة حالياً.</p>`; return; } list.innerHTML = items.map(i => `<div class="vault-item"><div class="vault-top"><span style="color:#fcd34d;font-weight:700">${catLabels[i.cat]||"قرار"} • ${i.date}</span><span style="color:var(--muted)">${i.outcome==="win"?"✅ نجح":i.outcome==="loss"?"❌ ثغرة":"⏳ مراجعة"}</span></div><div style="font-size:14px;font-weight:600;line-height:1.5">${i.text}</div><div class="sub" style="margin-top:5px">المخاطرة: ${i.risk}% | ثقتك: ${i.conf}%</div><div class="vault-actions"><button onclick="markOutcome(${i.id},'win')">صح ✅</button><button onclick="markOutcome(${i.id},'loss')">ثغرة ❌</button><button onclick="copyTxt('${String(i.text).replace(/'/g,"")}')">نسخ</button><button onclick="deleteItem(${i.id})">حذف</button></div></div>`).join(""); }
+    function exportBackup() { const dump = { decisions: loadVault(), todo: gJ(K_TODO), shop: gJ(K_SHOP), notes: gJ(K_NOTE), water: gJ(K_WATER, { n: 0 }) }; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" })); a.download = "alqarar-alsaeb-backup.json"; a.click(); showToast("تم تصدير كل بياناتك"); }
+    function importBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p)) saveVault(p); else { if (p.decisions) saveVault(p.decisions); if (p.todo) sJ(K_TODO, p.todo); if (p.shop) sJ(K_SHOP, p.shop); if (p.notes) sJ(K_NOTE, p.notes); if (p.water) sJ(K_WATER, p.water); } renderVault(); updateQuickStrip(); showToast("تم استيراد النسخة"); } catch { showToast("ملف غير صالح"); } }; r.readAsText(f); }
+    function renderStats() { const items = loadVault(), rev = items.filter(i => i.outcome !== "pending"), wins = items.filter(i => i.outcome === "win").length; const acc = rev.length ? Math.round((wins / rev.length) * 100) + "%" : "—"; const avgRisk = items.length ? Math.round(items.reduce((a, b) => a + b.risk, 0) / items.length) + "%" : "—"; const counts = {}; items.forEach(i => counts[i.cat] = (counts[i.cat] || 0) + 1); const topCat = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]; document.getElementById("statsBox").innerHTML = `<div class="stat-grid"><div class="stat"><div class="num">${items.length}</div><div class="lbl">إجمالي القرارات</div></div><div class="stat"><div class="num" style="color:var(--cyan)">${acc}</div><div class="lbl">صواب حدسك</div></div><div class="stat"><div class="num" style="color:#fcd34d">${avgRisk}</div><div class="lbl">متوسط المخاطرة</div></div><div class="stat"><div class="num" style="font-size:15px;padding-top:8px">${topCat?(catLabels[topCat]||topCat):"—"}</div><div class="lbl">أكثر مجال</div></div></div>`; const chartEl = document.getElementById("chartBox"); if (!items.length) chartEl.innerHTML = `<p class="sub">سجّل قراراتك عشان يظهر التوزيع البياني هنا.</p>`; else chartEl.innerHTML = Object.keys(counts).map(k => { const pct = Math.round((counts[k] / items.length) * 100); return `<div class="bar-row"><div class="bar-meta"><span>${catLabels[k]||k}</span><span>${counts[k]} (${pct}%)</span></div><div class="meter"><div class="meter-fill" style="width:${pct}%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div></div>`; }).join(""); const score = Math.min(100, items.length * 10 + rev.length * 15); document.getElementById("maturityBox").innerHTML = `<div style="font-size:14px;font-weight:700;margin-bottom:6px">مستوى وعيك بالقرارات: <span style="color:#34d399">${score}/100</span></div><div class="meter"><div class="meter-fill" style="width:${score}%;background:linear-gradient(90deg,#10b981,#38bdf8,#fbbf24)"></div></div>`; }
+
+    updateQuickStrip();
+    renderToolGrid();
+  </script>
+</body>
+</html>
