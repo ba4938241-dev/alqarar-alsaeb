@@ -182,12 +182,39 @@
     .bar-row { margin: 8px 0; }
     .bar-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
     .toast {
-      position: fixed; bottom: 88px; left: 16px; right: 16px;
-      background: rgba(16, 24, 40, 0.96); color: #fff;
-      border: 1px solid var(--accent); padding: 10px 12px; border-radius: 13px;
-      font-size: 12.5px; z-index: 99; display: none; text-align: center;
-      box-shadow: 0 10px 28px rgba(0,0,0,.55);
+      position: fixed; top: 14px; left: 14px; right: 14px;
+      background: rgba(12, 20, 36, 0.97); color: #fff;
+      border: 1px solid var(--accent); padding: 11px 14px; border-radius: 14px;
+      font-size: 13px; font-weight: 700; z-index: 999; display: none; text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,.6); backdrop-filter: blur(12px);
     }
+    .mood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+    .mood-chip {
+      text-align: center; padding: 8px 4px; border-radius: 11px;
+      background: rgba(7, 11, 20, 0.72); border: 1px solid var(--border);
+      color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; transition: .15s;
+    }
+    .mood-chip.active {
+      background: rgba(245, 158, 11, 0.16); border-color: var(--gold); color: #fde68a;
+    }
+    .wisdom-card {
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(245,158,11,0.08));
+      border: 1px solid rgba(245,158,11,0.28);
+      border-radius: 18px; padding: 13px 14px; margin-bottom: 13px; cursor: pointer;
+    }
+    .nav-badge {
+      position: absolute; top: 4px; left: 18%; min-width: 17px; height: 17px;
+      border-radius: 999px; background: var(--red); color: #fff;
+      font-size: 10px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      padding: 0 4px; box-shadow: 0 0 8px rgba(244,63,94,.6);
+    }
+    nav button { position: relative; }
+    nav button svg { width: 20px; height: 20px; display: block; margin: 0 auto 3px; }
+    body.fs-lg { font-size: 17px; }
+    body.fs-lg .sub { font-size: 13px; }
+    body.fs-lg label { font-size: 14.5px; }
+    body.fs-lg .tool-name { font-size: 14.5px; }
+    body.fs-lg .tool-desc { font-size: 12.5px; }
     .hidden { display: none !important; }
     nav {
       position: fixed; bottom: 10px; left: 12px; right: 12px;
@@ -215,18 +242,18 @@
 
   <header>
     <div class="brand">
-      <div class="logo-box" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-          <path d="M6 8H19L8 21V26L22 9.5" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path d="M13 24L25 10V24" stroke="#e5c185" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
-        </svg>
+      <div class="logo-box" style="padding:0;overflow:hidden" aria-hidden="true">
+        <img src="data:image/png;base64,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" alt="القرار الصائب" style="width:100%;height:100%;object-fit:cover;display:block" />
       </div>
       <div>
         <h1>القرار الصائب</h1>
         <p class="sub">مقياسك الذكي لحياة يومية وقرارات أوضح</p>
       </div>
     </div>
-    <span class="badge">PRO</span>
+    <div style="display:flex;align-items:center;gap:6px">
+      <button class="filter-btn" style="padding:4px 8px;border-radius:10px;font-size:11px" onclick="cycleFontSize()" title="حجم الخط" id="fontBtn">A</button>
+      <span class="badge">v2.0</span>
+    </div>
   </header>
 
   <!-- HOME -->
@@ -266,6 +293,14 @@
         </div>
       </div>
 
+      <label>حالتك المزاجية الآن</label>
+      <div class="mood-grid">
+        <div class="mood-chip active" onclick="pickMood('calm', this)">😌 هادي</div>
+        <div class="mood-chip" onclick="pickMood('rush', this)">⚡ مستعجل</div>
+        <div class="mood-chip" onclick="pickMood('stress', this)">😣 مضغوط</div>
+        <div class="mood-chip" onclick="pickMood('hype', this)">🔥 متحمس</div>
+      </div>
+
       <label>درجة ثقتك بالقرار حالياً</label>
       <div class="range-wrap">
         <input id="confidence" type="range" min="10" max="100" value="65" />
@@ -279,11 +314,20 @@
 
     <div class="card">
       <div class="card-title"><span>⚡ ملخص يومك السريع</span><span style="font-size:11px;color:var(--muted)" id="todayDateLbl"></span></div>
-      <div class="grid3">
+      <div class="grid2" style="gap:8px">
         <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('todo')"><div class="num" style="font-size:20px" id="qTodo">0</div><div class="lbl">مهام باقية</div></div>
         <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('water')"><div class="num" style="font-size:20px;color:var(--cyan)" id="qWater">0/8</div><div class="lbl">أكواب الماء</div></div>
         <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('shop')"><div class="num" style="font-size:20px;color:var(--gold)" id="qShop">0</div><div class="lbl">مشتريات</div></div>
+        <div class="stat" style="padding:10px 6px;cursor:pointer" onclick="jumpTool('habits')"><div class="num" style="font-size:20px;color:#a78bfa" id="qStreak">1</div><div class="lbl">أيام الالتزام</div></div>
       </div>
+    </div>
+
+    <div class="wisdom-card" onclick="nextWisdom()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <span style="font-size:12px;font-weight:800;color:#fcd34d">💡 حكمة قرار اليوم</span>
+        <span style="font-size:11px;color:var(--muted)">اضغط للتالي</span>
+      </div>
+      <div id="wisdomTxt" style="font-size:13.5px;line-height:1.6;color:#f1f5f9;font-weight:600"></div>
     </div>
   </section>
 
@@ -292,7 +336,7 @@
     <div id="toolsHub">
       <input id="toolSearch" type="text" placeholder="ابحث عن أي أداة (ميزانية، مهام، قسط، ماء...)" oninput="renderToolGrid()" />
       <div class="filter-grid">
-        <button class="filter-btn active" onclick="filterTools('all', this)">الكل (15)</button>
+        <button class="filter-btn active" onclick="filterTools('all', this)">الكل (17)</button>
         <button class="filter-btn" onclick="filterTools('mind', this)">قرارات</button>
         <button class="filter-btn" onclick="filterTools('money', this)">مال</button>
         <button class="filter-btn" onclick="filterTools('daily', this)">يومي</button>
@@ -486,6 +530,35 @@
         <button class="btn btn-ghost" onclick="resetCoolTimer()">إعادة</button>
       </div>
     </div>
+
+    <!-- 16. Priority Matrix -->
+    <div id="tool-priority" class="card hidden">
+      <div class="card-title"><span>📌 أولوية الآن</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <label>شو المهمة أو الشغلة؟</label>
+      <input id="prioName" type="text" placeholder="مثال: أراجع عرض السعر..." />
+      <div class="grid2">
+        <div>
+          <label>هل هي عاجلة؟</label>
+          <select id="prioUrg"><option value="1">نعم، اليوم</option><option value="0">لا، معي وقت</option></select>
+        </div>
+        <div>
+          <label>هل هي مهمة لهدفك؟</label>
+          <select id="prioImp"><option value="1">نعم، مهمة جداً</option><option value="0">لا، ثانوية</option></select>
+        </div>
+      </div>
+      <button class="btn" onclick="runPriority()">حدّد أولويتها فوراً</button>
+      <div id="prioRes" style="margin-top:12px"></div>
+    </div>
+
+    <!-- 17. Habits Tracker -->
+    <div id="tool-habits" class="card hidden">
+      <div class="card-title"><span>🔄 عدّاد العادات اليومي</span><button class="filter-btn" style="padding:5px 12px" onclick="closeTool()">رجوع</button></div>
+      <div class="input-row">
+        <input id="habitInp" type="text" placeholder="مثال: مشي 20 دقيقة، قراءة..." />
+        <button class="btn btn-inline" onclick="addHabit()">إضافة</button>
+      </div>
+      <div id="habitList"></div>
+    </div>
   </section>
 
   <!-- VAULT -->
@@ -506,7 +579,7 @@
         <button class="filter-btn" onclick="setFilter('win', this)">نجح ✅</button>
         <button class="filter-btn" onclick="setFilter('loss', this)">ثغرة ❌</button>
       </div>
-      <div id="vaultList"></div>
+      <div id="dueBanner" class="hidden" style="margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(244,63,94,0.14);border:1px solid rgba(244,63,94,0.4);font-size:12.5px;color:#fda4af;font-weight:700"></div><div id="vaultList"></div>
     </div>
   </section>
 
@@ -527,15 +600,41 @@
   </section>
 
   <nav>
-    <button class="active" onclick="switchTab('home', this)"><span>⚖️</span>القرار</button>
-    <button onclick="switchTab('tools', this)"><span>🧰</span>الأدوات</button>
-    <button onclick="switchTab('vault', this)"><span>🌱</span>الخزنة</button>
-    <button onclick="switchTab('stats', this)"><span>📊</span>مرآتك</button>
+    <button class="active" onclick="switchTab('home', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0z"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0z"/><path d="M7 21h10"/></svg>
+      القرار
+    </button>
+    <button onclick="switchTab('tools', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      الأدوات
+    </button>
+    <button onclick="switchTab('vault', this)">
+      <span id="dueNavBadge" class="nav-badge hidden">0</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      الخزنة
+    </button>
+    <button onclick="switchTab('stats', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+      مرآتك
+    </button>
   </nav>
 
   <script>
-    const K_DEC = "mihak_decisions_v5", K_TODO = "mihak_todo", K_SHOP = "mihak_shop", K_NOTE = "mihak_notes", K_WATER = "mihak_water";
-    let selectedCat = "work", currentSession = null, vaultFilter = "all", toolCatFilter = "all";
+    const K_DEC = "mihak_decisions_v5", K_TODO = "mihak_todo", K_SHOP = "mihak_shop", K_NOTE = "mihak_notes", K_WATER = "mihak_water", K_HABIT = "mihak_habits", K_STREAK = "mihak_streak", K_FS = "mihak_fs";
+    let selectedCat = "work", selectedMood = "calm", currentSession = null, vaultFilter = "all", toolCatFilter = "all", wisdomIdx = 0;
+    const moodLabels = { calm: "هادي", rush: "مستعجل", stress: "مضغوط", hype: "متحمس زيادة" };
+    const wisdomList = [
+      "القرار اللي ما بيتحمل الانتظار 24 ساعة غالباً فيه ضغط أو استعجال.",
+      "لا تقارن خطوتك الأولى بمرحلة غيرك العاشرة — احسب أرقامك إنت بس.",
+      "إذا اضطريت تقنع حالك كثيراً إن القرار صح، ففي ثغرة لسا ما شفتها.",
+      "أفضل استثمار قبل أي صفقة كبيرة هو كتابة أسوأ احتمال على ورقة.",
+      "القرار المالي الصح هو اللي بتنام بعده مرتاح حتى لو صار الأسوأ.",
+      "قول «لا» لفرصة متوسطة بيوفّر طاقتك للفرصة اللي فعلاً بتستاهل.",
+      "لا تاخذ قرار مصيري وإنت تعبان أو زعلان أو مستعجل.",
+      "قسّم القرار الكبير لتجربة صغيرة — الخطوة الأولى لازم تكون قابلة للتراجع.",
+      "كل ساعة شغل بتشتغلها إلها قيمة؛ لا تصرفها على أشياء ما بتزيد راحتك.",
+      "اسأل حالك: بعد سنة من اليوم، هل رح يفرق معي هالقرار؟"
+    ];
     let timerInterval = null, timerBase = 60, timerLeft = 60, timerMode = "calm";
 
     const toolsCatalog = [
@@ -553,7 +652,9 @@
       { id: "ten", cat: "mind", icon: "📉", name: "اختبار 10-10-10", desc: "10 د / 10 شهور / 10 سنين" },
       { id: "excuse", cat: "mind", icon: "🚨", name: "فاضح الأعذار", desc: "الرد الصريح على تبريرك" },
       { id: "compare", cat: "mind", icon: "🔀", name: "مُقارن المسارات", desc: "خيار (أ) ضد خيار (ب)" },
-      { id: "scenario", cat: "mind", icon: "🎭", name: "الأسوأ والأفضل", desc: "قابلية التعافي قبل المخاطرة" }
+      { id: "scenario", cat: "mind", icon: "🎭", name: "الأسوأ والأفضل", desc: "قابلية التعافي قبل المخاطرة" },
+      { id: "priority", cat: "mind", icon: "📌", name: "أولوية الآن", desc: "عاجل مقابل مهم بلمح البصر" },
+      { id: "habits", cat: "daily", icon: "🔄", name: "عدّاد العادات", desc: "تابع التزامك اليومي والسلسلة" }
     ];
 
     const catLabels = { money: "مال وشراء", work: "شغل ومشروع", rel: "علاقات", life: "قرار شخصي", scenario: "سيناريو معاكس" };
@@ -572,12 +673,45 @@
     const loadVault = () => { try { return JSON.parse(localStorage.getItem(K_DEC) || localStorage.getItem("mihak_decisions_v4") || localStorage.getItem("mihak_decisions_v3") || "[]"); } catch { return []; } };
     const saveVault = items => sJ(K_DEC, items);
 
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const st = gJ(K_STREAK, { last: "", count: 0 });
+      if (st.last !== today) {
+        const yday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        st.count = (st.last === yday) ? (st.count + 1) : 1;
+        st.last = today;
+        sJ(K_STREAK, st);
+      }
+      const el = document.getElementById("qStreak");
+      if (el) el.textContent = st.count;
+    }
+    function updateDueBadge() {
+      const now = Date.now();
+      const due = loadVault().filter(i => i.outcome === "pending" && i.reviewTs && i.reviewTs <= now).length;
+      const badge = document.getElementById("dueNavBadge");
+      if (badge) { badge.textContent = due; badge.classList.toggle("hidden", due === 0); }
+      return due;
+    }
+    function renderWisdom() {
+      const el = document.getElementById("wisdomTxt");
+      if (el) el.textContent = "«" + wisdomList[wisdomIdx % wisdomList.length] + "»";
+    }
+    function nextWisdom() { wisdomIdx = (wisdomIdx + 1) % wisdomList.length; renderWisdom(); }
+    function cycleFontSize() {
+      const isLg = document.body.classList.toggle("fs-lg");
+      sJ(K_FS, isLg ? "lg" : "md");
+      document.getElementById("fontBtn").textContent = isLg ? "A-" : "A+";
+      showToast(isLg ? "تم تكبير الخط للقراءة المريحة" : "تم إعادة الخط للحجم الطبيعي");
+    }
     function updateQuickStrip() {
       document.getElementById("todayDateLbl").textContent = new Date().toLocaleDateString("ar-JO");
       document.getElementById("qTodo").textContent = gJ(K_TODO).filter(x => !x.done).length;
       const w = gJ(K_WATER, { n: 0 });
       document.getElementById("qWater").textContent = (w.n || 0) + "/8";
       document.getElementById("qShop").textContent = gJ(K_SHOP).filter(x => !x.done).length;
+      updateStreak();
+      updateDueBadge();
+      renderWisdom();
     }
 
     function switchTab(tab, btn) {
@@ -621,6 +755,7 @@
       if (id === "shop") renderShop();
       if (id === "notes") renderNotes();
       if (id === "water") renderWater();
+      if (id === "habits") renderHabits();
     }
     function closeTool() {
       document.querySelectorAll("[id^='tool-']").forEach(el => el.classList.add("hidden"));
@@ -663,22 +798,45 @@
       if (!f.length) f.push("🧭 لا توجد مؤشرات اندفاع واضحة");
       return f;
     }
+    window.onAndroidVoiceResult = function(txt) {
+      const btn = document.getElementById("micBtn"); if (btn) btn.classList.remove("rec");
+      if (txt) {
+        const inp = document.getElementById("decisionInput");
+        inp.value += (inp.value ? " " : "") + txt;
+        showToast("تم إضافة كلامك بالصوت ✅");
+      }
+    };
+    window.onAndroidVoiceError = function(msg) {
+      const btn = document.getElementById("micBtn"); if (btn) btn.classList.remove("rec");
+      showToast(msg || "تأكد من تفعيل خدمة الصوت على الجهاز");
+    };
+    function pickMood(m, el) {
+      selectedMood = m;
+      document.querySelectorAll(".mood-chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
     function startVoice() {
+      const btn = document.getElementById("micBtn");
+      if (window.AndroidVoice && typeof window.AndroidVoice.startListening === "function") {
+        btn.classList.add("rec");
+        try { window.AndroidVoice.startListening(); } catch { btn.classList.remove("rec"); showToast("تعذّر تشغيل المايك حالياً"); }
+        return;
+      }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast("المايك غير متاح هنا — افتح الملف في Chrome للإملاء الصوتي");
+      if (!SR) return showToast("ميزة الصوت تحتاج Chrome أو التطبيق المحدّث");
       try {
         const rec = new SR(); rec.lang = "ar-JO";
-        const btn = document.getElementById("micBtn"); btn.classList.add("rec");
+        btn.classList.add("rec");
         rec.onresult = e => { const inp = document.getElementById("decisionInput"); inp.value += (inp.value ? " " : "") + e.results[0][0].transcript; };
         rec.onend = () => btn.classList.remove("rec");
-        rec.onerror = () => { btn.classList.remove("rec"); showToast("افتح الملف في Chrome واسمح بالمايك"); };
+        rec.onerror = () => { btn.classList.remove("rec"); showToast("اسمح بالمايك من إعدادات المتصفح"); };
         rec.start();
-      } catch { showToast("افتح الملف في Chrome لاستخدام الصوت"); }
+      } catch { btn.classList.remove("rec"); showToast("تعذّر تشغيل المايك"); }
     }
     function startTrial() {
       const text = document.getElementById("decisionInput").value.trim(), mode = document.getElementById("modeSelect").value, delayDays = +document.getElementById("delaySelect").value, conf = +document.getElementById("confidence").value;
       if (text.length < 5) return showToast("اكتب قرارك بوضوح (5 أحرف على الأقل)");
-      currentSession = { text, cat: selectedCat, mode, delayDays, conf, qs: questionsByCat[selectedCat], answers: [], step: 0, biases: detectBiases(text) };
+      currentSession = { text, cat: selectedCat, mood: selectedMood, mode, delayDays, conf, qs: questionsByCat[selectedCat], answers: [], step: 0, biases: detectBiases(text) };
       renderTrialStep();
     }
     function renderTrialStep() {
@@ -695,12 +853,15 @@
       } else { const y = currentSession.answers.filter(Boolean).length; risk = y===3?20:y===2?42:y===1?68:88; }
       if (currentSession.conf >= 85 && risk >= 55) risk = Math.min(96, risk + 10);
       if (currentSession.biases.some(b => b.includes("الاستعجال") || b.includes("ضغط مالي"))) risk = Math.min(98, risk + 8);
+      if (currentSession.mood === "rush" || currentSession.mood === "stress") risk = Math.min(98, risk + 10);
+      else if (currentSession.mood === "hype") risk = Math.min(98, risk + 6);
       let verdict, color, advice;
       if (risk <= 35) { verdict = "✅ هذا هو القرار الصائب — تقدر تقدِم"; color = "#34d399"; advice = "المؤشرات مطمئنة. ابدأ بخطوة أولى صغيرة وقابلة للقياس."; }
       else if (risk <= 65) { verdict = "⏳ أجّله 48 ساعة وراجع ثغرة وحدة"; color = "#fcd34d"; advice = "فيه نقاط لسا مش محسومة. استنى يومين واجمع معلومة وحدة إضافية."; }
       else { verdict = "🛑 توقف! نسبة المخاطرة عالية"; color = "#fb7185"; advice = "المعطيات الحالية مش بصالحك. الأفضل تعدّل الخطة قبل ما تتحمل خسارة."; }
-      const reviewDate = currentSession.delayDays ? new Date(Date.now() + currentSession.delayDays * 86400000).toLocaleDateString("ar-JO") : null;
-      const items = loadVault(); items.push({ id: Date.now(), text: currentSession.text, cat: currentSession.cat, conf: currentSession.conf, risk, verdict, outcome: "pending", reviewDate, date: new Date().toLocaleDateString("ar-JO") }); saveVault(items);
+      const reviewTs = currentSession.delayDays ? (Date.now() + currentSession.delayDays * 86400000) : null;
+      const reviewDate = reviewTs ? new Date(reviewTs).toLocaleDateString("ar-JO") : null;
+      const items = loadVault(); items.push({ id: Date.now(), text: currentSession.text, cat: currentSession.cat, mood: currentSession.mood, conf: currentSession.conf, risk, verdict, outcome: "pending", reviewDate, reviewTs, date: new Date().toLocaleDateString("ar-JO") }); saveVault(items); updateDueBadge();
       box.innerHTML = `<div class="card-title"><span>الحُكم النهائي — ${catLabels[currentSession.cat]}</span></div><div class="verdict" style="color:${color}">${verdict}</div><div class="sub">المخاطرة: <b style="color:${color}">${risk}%</b> | ثقتك: ${currentSession.conf}%</div><div class="meter"><div class="meter-fill" style="width:${risk}%;background:${color}"></div></div><p style="font-size:14px;line-height:1.7;margin:8px 0 0">${advice}</p>${reviewDate?`<p class="sub" style="color:#fcd34d;margin-top:8px">📅 موعد المراجعة: ${reviewDate}</p>`:""}<button class="btn btn-ghost" onclick="resetHome()">اختبار قرار جديد</button>`;
       showToast("انحفظ القرار في الخزنة");
     }
@@ -723,13 +884,83 @@
 
     // VAULT & STATS
     function setFilter(f, btn) { vaultFilter = f; document.querySelectorAll("#view-vault .filter-grid .filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderVault(); }
-    const markOutcome = (id, o) => { saveVault(loadVault().map(i => i.id === id ? { ...i, outcome: o } : i)); renderVault(); showToast("تم التحديث"); };
-    const deleteItem = id => { saveVault(loadVault().filter(i => i.id !== id)); renderVault(); showToast("تم الحذف"); };
-    function renderVault() { const list = document.getElementById("vaultList"), q = (document.getElementById("vaultSearch").value || "").trim(); let items = loadVault().slice().reverse(); if (vaultFilter !== "all") items = items.filter(i => i.outcome === vaultFilter); if (q) items = items.filter(i => i.text.includes(q)); if (!items.length) { list.innerHTML = `<p class="sub" style="margin-top:10px">ما في قرارات مطابقة حالياً.</p>`; return; } list.innerHTML = items.map(i => `<div class="vault-item"><div class="vault-top"><span style="color:#fcd34d;font-weight:700">${catLabels[i.cat]||"قرار"} • ${i.date}</span><span style="color:var(--muted)">${i.outcome==="win"?"✅ نجح":i.outcome==="loss"?"❌ ثغرة":"⏳ مراجعة"}</span></div><div style="font-size:14px;font-weight:600;line-height:1.5">${i.text}</div><div class="sub" style="margin-top:5px">المخاطرة: ${i.risk}% | ثقتك: ${i.conf}%</div><div class="vault-actions"><button onclick="markOutcome(${i.id},'win')">صح ✅</button><button onclick="markOutcome(${i.id},'loss')">ثغرة ❌</button><button onclick="copyTxt('${String(i.text).replace(/'/g,"")}')">نسخ</button><button onclick="deleteItem(${i.id})">حذف</button></div></div>`).join(""); }
-    function exportBackup() { const dump = { decisions: loadVault(), todo: gJ(K_TODO), shop: gJ(K_SHOP), notes: gJ(K_NOTE), water: gJ(K_WATER, { n: 0 }) }; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" })); a.download = "alqarar-alsaeb-backup.json"; a.click(); showToast("تم تصدير كل بياناتك"); }
-    function importBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p)) saveVault(p); else { if (p.decisions) saveVault(p.decisions); if (p.todo) sJ(K_TODO, p.todo); if (p.shop) sJ(K_SHOP, p.shop); if (p.notes) sJ(K_NOTE, p.notes); if (p.water) sJ(K_WATER, p.water); } renderVault(); updateQuickStrip(); showToast("تم استيراد النسخة"); } catch { showToast("ملف غير صالح"); } }; r.readAsText(f); }
+    const markOutcome = (id, o) => { saveVault(loadVault().map(i => i.id === id ? { ...i, outcome: o } : i)); renderVault(); updateDueBadge(); showToast("تم التحديث"); };
+    const deleteItem = id => { saveVault(loadVault().filter(i => i.id !== id)); renderVault(); updateDueBadge(); showToast("تم الحذف"); };
+    function shareTxt(title, text) {
+      if (window.AndroidShare && typeof window.AndroidShare.shareText === "function") {
+        window.AndroidShare.shareText(title, text); return;
+      }
+      if (navigator.share) { navigator.share({ title, text }).catch(() => {}); return; }
+      copyTxt(text);
+    }
+    function runPriority() {
+      const n = document.getElementById("prioName").value.trim() || "المهمة";
+      const u = document.getElementById("prioUrg").value === "1";
+      const m = document.getElementById("prioImp").value === "1";
+      let ttl, col, tip;
+      if (u && m) { ttl = "🔥 نفّذها الآن فوراً"; col = "#fb7185"; tip = "عاجلة ومهمة — لا تؤجلها."; }
+      else if (!u && m) { ttl = "📅 جدولها بوقت محدد"; col = "#34d399"; tip = "مهمة جداً لهدفك — خصص لها ساعة."; }
+      else if (u && !m) { ttl = "🤝 فوّضها أو بسّطها"; col = "#fcd34d"; tip = "عاجلة بس مش الأهم — أنجزها بأبسط طريقة."; }
+      else { ttl = "🗑️ اتركها أو احذفها"; col = "#94a3b8"; tip = "لا تضيع طاقتك عليها اليوم."; }
+      document.getElementById("prioRes").innerHTML = `<div class="q-box" style="text-align:center"><div style="font-weight:900;font-size:17px;color:${col}">${ttl}</div><div class="sub" style="margin-top:6px">${n}: ${tip}</div></div>`;
+    }
+    function addHabit() {
+      const inp = document.getElementById("habitInp"), name = inp.value.trim();
+      if (!name) return showToast("اكتب اسم العادة أولاً");
+      const arr = gJ(K_HABIT); arr.push({ id: Date.now(), name, streak: 0, lastDone: "" });
+      sJ(K_HABIT, arr); inp.value = ""; renderHabits();
+    }
+    function togHabit(id) {
+      const today = new Date().toISOString().slice(0, 10);
+      const arr = gJ(K_HABIT).map(h => {
+        if (h.id !== id) return h;
+        if (h.lastDone === today) return { ...h, lastDone: "", streak: Math.max(0, h.streak - 1) };
+        const yday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        return { ...h, lastDone: today, streak: h.lastDone === yday ? (h.streak + 1) : (h.streak + 1) };
+      });
+      sJ(K_HABIT, arr); renderHabits();
+    }
+    function delHabit(id) { sJ(K_HABIT, gJ(K_HABIT).filter(h => h.id !== id)); renderHabits(); }
+    function renderHabits() {
+      const arr = gJ(K_HABIT), today = new Date().toISOString().slice(0, 10), el = document.getElementById("habitList");
+      if (!arr.length) { el.innerHTML = `<p class="sub" style="margin-top:10px">أضف أول عادة يومية بدك تلتزم فيها.</p>`; return; }
+      el.innerHTML = arr.slice().reverse().map(h => {
+        const done = h.lastDone === today;
+        return `<div class="list-row ${done?"done":""}"><span class="txt" onclick="togHabit(${h.id})" style="flex:1;cursor:pointer">${done?"✅":"⬜"} ${h.name} <small style="color:#fcd34d">(${h.streak} يوم)</small></span><button class="icon-btn" onclick="delHabit(${h.id})">حذف</button></div>`;
+      }).join("");
+    }
+    function renderVault() {
+      const due = updateDueBadge();
+      const banner = document.getElementById("dueBanner");
+      if (banner) {
+        if (due > 0) { banner.textContent = `⏰ عندك ${due} قرار حان موعد مراجعته اليوم — قيّم نتيجته الآن!`; banner.classList.remove("hidden"); }
+        else banner.classList.add("hidden");
+      }
+      const list = document.getElementById("vaultList"), q = (document.getElementById("vaultSearch").value || "").trim();
+      let items = loadVault().slice().reverse();
+      if (vaultFilter !== "all") items = items.filter(i => i.outcome === vaultFilter);
+      if (q) items = items.filter(i => i.text.includes(q));
+      if (!items.length) { list.innerHTML = `<p class="sub" style="margin-top:10px">ما في قرارات مطابقة حالياً.</p>`; return; }
+      list.innerHTML = items.map(i => {
+        const safeTxt = String(i.text).replace(/'/g, "").replace(/\n/g, " ");
+        const shareMsg = `القرار الصائب\nالقرار: ${safeTxt}\nالمخاطرة: ${i.risk}% | الثقة: ${i.conf}%\n${i.verdict||""}`;
+        return `<div class="vault-item"><div class="vault-top"><span style="color:#fcd34d;font-weight:700">${catLabels[i.cat]||"قرار"} • ${i.date}${i.mood?" • "+moodLabels[i.mood]:""}</span><span style="color:var(--muted)">${i.outcome==="win"?"✅ نجح":i.outcome==="loss"?"❌ ثغرة":"⏳ مراجعة"}</span></div><div style="font-size:14px;font-weight:600;line-height:1.5">${i.text}</div><div class="sub" style="margin-top:5px">المخاطرة: ${i.risk}% | ثقتك: ${i.conf}%${i.reviewDate?" | مراجعة: "+i.reviewDate:""}</div><div class="vault-actions"><button onclick="markOutcome(${i.id},'win')">صح ✅</button><button onclick="markOutcome(${i.id},'loss')">ثغرة ❌</button><button onclick="shareTxt('القرار الصائب','${shareMsg.replace(/'/g,"")}')">مشاركة</button><button onclick="deleteItem(${i.id})">حذف</button></div></div>`;
+      }).join("");
+    }
+    function exportBackup() {
+      const dump = { decisions: loadVault(), todo: gJ(K_TODO), shop: gJ(K_SHOP), notes: gJ(K_NOTE), water: gJ(K_WATER, { n: 0 }), habits: gJ(K_HABIT) };
+      const jsonStr = JSON.stringify(dump, null, 2);
+      if (window.AndroidShare && typeof window.AndroidShare.shareText === "function") {
+        window.AndroidShare.shareText("نسخة احتياطية - القرار الصائب", jsonStr);
+        showToast("تم تجهيز النسخة للمشاركة أو الحفظ ✅");
+        return;
+      }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([jsonStr], { type: "application/json" })); a.download = "alqarar-alsaeb-backup.json"; a.click(); showToast("تم تصدير كل بياناتك");
+    }
+    function importBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p)) saveVault(p); else { if (p.decisions) saveVault(p.decisions); if (p.todo) sJ(K_TODO, p.todo); if (p.shop) sJ(K_SHOP, p.shop); if (p.notes) sJ(K_NOTE, p.notes); if (p.water) sJ(K_WATER, p.water); if (p.habits) sJ(K_HABIT, p.habits); } renderVault(); updateQuickStrip(); showToast("تم استيراد النسخة"); } catch { showToast("ملف غير صالح"); } }; r.readAsText(f); }
     function renderStats() { const items = loadVault(), rev = items.filter(i => i.outcome !== "pending"), wins = items.filter(i => i.outcome === "win").length; const acc = rev.length ? Math.round((wins / rev.length) * 100) + "%" : "—"; const avgRisk = items.length ? Math.round(items.reduce((a, b) => a + b.risk, 0) / items.length) + "%" : "—"; const counts = {}; items.forEach(i => counts[i.cat] = (counts[i.cat] || 0) + 1); const topCat = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]; document.getElementById("statsBox").innerHTML = `<div class="stat-grid"><div class="stat"><div class="num">${items.length}</div><div class="lbl">إجمالي القرارات</div></div><div class="stat"><div class="num" style="color:var(--cyan)">${acc}</div><div class="lbl">صواب حدسك</div></div><div class="stat"><div class="num" style="color:#fcd34d">${avgRisk}</div><div class="lbl">متوسط المخاطرة</div></div><div class="stat"><div class="num" style="font-size:15px;padding-top:8px">${topCat?(catLabels[topCat]||topCat):"—"}</div><div class="lbl">أكثر مجال</div></div></div>`; const chartEl = document.getElementById("chartBox"); if (!items.length) chartEl.innerHTML = `<p class="sub">سجّل قراراتك عشان يظهر التوزيع البياني هنا.</p>`; else chartEl.innerHTML = Object.keys(counts).map(k => { const pct = Math.round((counts[k] / items.length) * 100); return `<div class="bar-row"><div class="bar-meta"><span>${catLabels[k]||k}</span><span>${counts[k]} (${pct}%)</span></div><div class="meter"><div class="meter-fill" style="width:${pct}%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div></div>`; }).join(""); const score = Math.min(100, items.length * 10 + rev.length * 15); document.getElementById("maturityBox").innerHTML = `<div style="font-size:14px;font-weight:700;margin-bottom:6px">مستوى وعيك بالقرارات: <span style="color:#34d399">${score}/100</span></div><div class="meter"><div class="meter-fill" style="width:${score}%;background:linear-gradient(90deg,#10b981,#38bdf8,#fbbf24)"></div></div>`; }
 
+    if (gJ(K_FS, "md") === "lg") { document.body.classList.add("fs-lg"); document.getElementById("fontBtn").textContent = "A-"; }
     updateQuickStrip();
     renderToolGrid();
   </script>
